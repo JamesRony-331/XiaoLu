@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="topbar">
+    <view class="nav-row">
+      <text class="back" bindtap="goBack">‹</text>
+      <text class="title">活动</text>
+      <view class="capsule">•••  ◎</view>
+    </view>
+  </view>
+
+  <view class="search">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="活动快速搜索" placeholder-class="placeholder" value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="doSearch" />
+    <button class="search-btn" bindtap="doSearch">搜索</button>
+  </view>
+
+  <view class="filter-row">
+    <view class="filter-item {{activeStatus === item.value ? 'active' : ''}}" wx:for="{{statusFilters}}" wx:key="value" data-status="{{item.value}}" bindtap="selectStatus">{{item.label}}</view>
+  </view>
+
+  <scroll-view class="days" scroll-x type="list">
+    <view class="day" wx:for="{{days}}" wx:key="date">
+      <text class="week {{item.active ? 'active-week' : ''}}">{{item.week}}</text>
+      <text class="date {{item.active ? 'active-date' : ''}}">{{item.date}}</text>
+    </view>
+  </scroll-view>
+
+  <scroll-view class="list" scroll-y type="list">
+    <view class="activity-card" wx:for="{{activities}}" wx:key="activityId" data-activity-id="{{item.activityId}}" bindtap="goDetail">
+      <view class="poster {{item.variant}}">
+        <text class="poster-small">{{item.variant === 'light' ? 'COMMUNITY OF LOVE' : '精彩活动'}}</text>
+        <text class="poster-title">{{item.variant === 'light' ? '奉献爱心' : '诚邀参加'}}</text>
+      </view>
+      <view class="card-body">
+        <text class="card-title">{{item.title}}</text>
+        <view class="meta">
+          <image src="/assets/icons/time.png" mode="aspectFit"></image>
+          <text>{{item.date}}</text>
+        </view>
+        <view class="meta">
+          <image src="/assets/icons/location.png" mode="aspectFit"></image>
+          <text>{{item.address}}</text>
+        </view>
+        <view class="status">
+          <text>{{item.status}}</text>
+          <text class="count">{{item.count}} 剩余{{item.remainingCount}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

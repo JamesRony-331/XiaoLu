@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.working.demo.mapper.ActivityRegistrationMapper">
+
+    <resultMap id="BaseResultMap" type="com.working.demo.entity.po.ActivityRegistrationPO">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="activity_title" property="activityTitle"/>
+        <result column="attendee_name" property="attendeeName"/>
+        <result column="attendee_phone" property="attendeePhone"/>
+        <result column="payment_method" property="paymentMethod"/>
+        <result column="amount" property="amount"/>
+        <result column="remark" property="remark"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="cancel_time" property="cancelTime"/>
+        <result column="activity_start_time" property="activityStartTime"/>
+        <result column="activity_end_time" property="activityEndTime"/>
+        <result column="activity_address" property="activityAddress"/>
+    </resultMap>
+
+    <sql id="BaseColumnList">
+        id, user_id, activity_id, activity_title, attendee_name, attendee_phone,
+        payment_method, amount, remark, status, create_time, update_time, cancel_time
+    </sql>
+
+    <select id="selectByUserIdAndActivityId" resultMap="BaseResultMap">
+        select
+        <include refid="BaseColumnList"/>
+        from activity_registration
+        where user_id = #{userId}
+          and activity_id = #{activityId}
+        limit 1
+    </select>
+
+    <select id="selectListByUserId" resultMap="BaseResultMap">
+        select
+        r.id, r.user_id, r.activity_id, r.activity_title, r.attendee_name,
+        r.attendee_phone, r.payment_method, r.amount, r.remark, r.status,
+        r.create_time, r.update_time, r.cancel_time,
+        a.start_time as activity_start_time,
+        a.end_time as activity_end_time,
+        a.address as activity_address
+        from activity_registration r
+        left join app_activity a on r.activity_id = a.activity_id
+        where r.user_id = #{userId}
+        order by r.create_time desc, r.id desc
+    </select>
+
+    <insert id="insert" parameterType="com.working.demo.entity.po.ActivityRegistrationPO"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into activity_registration (
+            user_id,
+            activity_id,
+            activity_title,
+            attendee_name,
+            attendee_phone,
+            payment_method,
+            amount,
+            remark,
+            status,
+            create_time,
+            update_time
+        ) values (
+            #{userId},
+            #{activityId},
+            #{activityTitle},
+            #{attendeeName},
+            #{attendeePhone},
+            #{paymentMethod},
+            #{amount},
+            #{remark},
+            #{status},
+            now(),
+            now()
+        )
+    </insert>
+
+    <update id="updateToRegistered" parameterType="com.working.demo.entity.po.ActivityRegistrationPO">
+        update activity_registration
+        set activity_title = #{activityTitle},
+            attendee_name = #{attendeeName},
+            attendee_phone = #{attendeePhone},
+            payment_method = #{paymentMethod},
+            amount = #{amount},
+            remark = #{remark},
+            status = 1,
+            cancel_time = null,
+            update_time = now()
+        where id = #{id}
+    </update>
+
+    <update id="cancelByUserIdAndActivityId">
+        update activity_registration
+        set status = 0,
+            cancel_time = now(),
+            update_time = now()
+        where user_id = #{userId}
+          and activity_id = #{activityId}
+          and status = 1
+    </update>
+</mapper>

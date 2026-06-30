@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="topbar">
+    <view class="nav-row">
+      <text class="back" bindtap="goLogin">‹</text>
+      <text class="title">账号注册</text>
+      <text class="nav-placeholder"></text>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y type="list">
+    <view class="intro">
+      <text class="intro-title">完善社区身份</text>
+      <text class="intro-sub">注册后可报名活动、查看服务记录和社区公告</text>
+    </view>
+
+    <view class="form-card">
+      <view class="field">
+        <text class="field-label">姓名</text>
+        <input class="input" placeholder="请输入姓名" placeholder-class="placeholder" data-field="name" value="{{name}}" bindinput="onInput" />
+      </view>
+
+      <view class="field">
+        <text class="field-label">手机号</text>
+        <input class="input" type="number" maxlength="11" placeholder="请输入手机号" placeholder-class="placeholder" data-field="phone" value="{{phone}}" bindinput="onInput" />
+      </view>
+
+      <view class="field two-col">
+        <view>
+          <text class="field-label">社区</text>
+          <input class="input" placeholder="请输入社区" placeholder-class="placeholder" data-field="community" value="{{community}}" bindinput="onInput" />
+        </view>
+        <view>
+          <text class="field-label">房号</text>
+          <input class="input" placeholder="如 2-201" placeholder-class="placeholder" data-field="room" value="{{room}}" bindinput="onInput" />
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">设置密码</text>
+        <input class="input" password placeholder="请输入密码" placeholder-class="placeholder" data-field="password" value="{{password}}" bindinput="onInput" />
+      </view>
+
+      <view class="field">
+        <text class="field-label">确认密码</text>
+        <input class="input" password placeholder="请再次输入密码" placeholder-class="placeholder" data-field="confirmPassword" value="{{confirmPassword}}" bindinput="onInput" />
+      </view>
+
+      <view class="agreement" bindtap="toggleAgree">
+        <text class="check {{agreed ? 'checked' : ''}}">{{agreed ? '✓' : ''}}</text>
+        <text>我已阅读并同意《社区服务协议》</text>
+      </view>
+
+      <button class="primary-btn" bindtap="submit">注册</button>
+
+      <view class="login-line">
+        <text>已有账号？</text>
+        <text class="login-link" bindtap="goLogin">去登录</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

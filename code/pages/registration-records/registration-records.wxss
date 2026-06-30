@@ -1,0 +1,138 @@
+page {
+  height: 100%;
+  background: #f6f7fb;
+}
+
+.page {
+  min-height: 100vh;
+  background: #f6f7fb;
+}
+
+.topbar {
+  padding: 24rpx 34rpx 20rpx;
+  color: #202938;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-row {
+  margin-top: 0;
+}
+
+.back,
+.nav-placeholder {
+  width: 64rpx;
+  font-size: 54rpx;
+  font-weight: 300;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.content {
+  height: calc(100vh - 104rpx);
+  padding: 24rpx 28rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 420rpx;
+  color: #8a95a5;
+}
+
+.empty-title {
+  color: #253040;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.empty-sub {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+}
+
+.record-card {
+  margin-bottom: 22rpx;
+  padding: 26rpx;
+  border-radius: 14rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 22rpx rgba(31, 41, 55, 0.06);
+  box-sizing: border-box;
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin-bottom: 22rpx;
+}
+
+.activity-title {
+  flex: 1;
+  color: #1f2937;
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 8rpx 14rpx;
+  border-radius: 8rpx;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.status.active {
+  color: #ff4d18;
+  background: #fff0e8;
+}
+
+.status.canceled {
+  color: #7d8795;
+  background: #eef1f5;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  min-height: 50rpx;
+  color: #3f4a59;
+  font-size: 26rpx;
+}
+
+.label {
+  flex-shrink: 0;
+  color: #8a95a5;
+}
+
+.cancel-btn {
+  height: 72rpx;
+  margin-top: 22rpx;
+  line-height: 72rpx;
+  color: #ff4d18;
+  border: 1rpx solid #ff744d;
+  border-radius: 10rpx;
+  background: #fff;
+  font-size: 27rpx;
+  font-weight: 900;
+}
+
+.cancel-btn::after {
+  border: 0;
+}

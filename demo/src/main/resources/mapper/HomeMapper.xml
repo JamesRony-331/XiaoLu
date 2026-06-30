@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.working.demo.mapper.HomeMapper">
+
+    <resultMap id="BannerResultMap" type="com.working.demo.entity.po.BannerPO">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="link_type" property="linkType"/>
+        <result column="link_id" property="linkId"/>
+        <result column="status" property="status"/>
+        <result column="sort" property="sort"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="NoticeResultMap" type="com.working.demo.entity.po.NoticePO">
+        <id column="id" property="id"/>
+        <result column="notice_id" property="noticeId"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="publish_time" property="publishTime"/>
+        <result column="status" property="status"/>
+        <result column="sort" property="sort"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectBannerList" resultMap="BannerResultMap">
+        select id, title, image_url, link_type, link_id, status, sort, create_time, update_time
+        from app_banner
+        where status = 1
+        order by sort desc, id desc
+    </select>
+
+    <select id="selectNoticeList" resultMap="NoticeResultMap">
+        select id, notice_id, title, content, publish_time, status, sort, create_time, update_time
+        from app_notice
+        where status = 1
+        order by publish_time desc, sort desc, id desc
+        <if test="limit != null and limit > 0">
+            limit #{limit}
+        </if>
+    </select>
+
+    <select id="selectNoticeByNoticeId" resultMap="NoticeResultMap">
+        select id, notice_id, title, content, publish_time, status, sort, create_time, update_time
+        from app_notice
+        where notice_id = #{noticeId}
+          and status = 1
+        limit 1
+    </select>
+</mapper>

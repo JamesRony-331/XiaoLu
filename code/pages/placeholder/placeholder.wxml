@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="topbar">
+    <view class="nav-row">
+      <text class="back" bindtap="goBack">‹</text>
+      <text class="title">{{title}}</text>
+      <text class="nav-placeholder"></text>
+    </view>
+  </view>
+
+  <view class="empty">
+    <text class="empty-title">功能建设中</text>
+    <text class="empty-sub">后续可以在这里继续扩展社区服务内容</text>
+  </view>
+</view>

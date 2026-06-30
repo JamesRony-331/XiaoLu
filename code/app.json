@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/user-register/user-register",
+    "pages/index/index",
+    "pages/activity/activity",
+    "pages/activity-detail/activity-detail",
+    "pages/register/register",
+    "pages/registrationRecords/registrationRecords",
+    "pages/notice/notice",
+    "pages/notice-detail/notice-detail",
+    "pages/placeholder/placeholder",
+    "pages/profile/profile",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "小鹿智慧社区",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

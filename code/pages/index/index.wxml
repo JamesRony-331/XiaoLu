@@ -1,0 +1,77 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title-row">
+      <text class="hero-title">小鹿智慧社区</text>
+      <view class="capsule">•••  ◎</view>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y type="list">
+    <view class="community-card">
+      <view>
+        <view class="community-title">集新社区 <text class="down">◆</text></view>
+        <view class="community-address">江岸万花  2-201</view>
+      </view>
+      <image class="community-image" src="/assets/home/community-card.png" mode="aspectFill"></image>
+    </view>
+
+    <view class="service-card">
+      <view class="service-grid">
+        <view class="service-item" wx:for="{{services}}" wx:key="id" data-target="{{item.target}}" bindtap="handleServiceTap">
+          <image wx:if="{{item.type === 'image'}}" class="service-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <text wx:else class="service-emoji">{{item.icon}}</text>
+          <text class="service-name">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="indicator"><view class="indicator-active"></view><view></view></view>
+    </view>
+
+    <swiper wx:if="{{banners.length > 0}}" class="banner-swiper" indicator-dots autoplay circular indicator-color="rgba(255,255,255,.55)" indicator-active-color="#ffffff">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image class="banner-image" src="{{item.imageUrl}}" mode="aspectFill" data-index="{{index}}" bindtap="handleBannerTap"></image>
+        <text class="banner-title">{{item.title}}</text>
+      </swiper-item>
+    </swiper>
+
+    <view class="notice" wx:for="{{notices}}" wx:key="noticeId" data-notice-id="{{item.noticeId}}" bindtap="goNoticeDetail">
+      <view class="notice-left"><text>社区</text><text class="notice-tag">公告</text></view>
+      <text class="notice-text">{{item.title}}</text>
+      <text class="notice-more">{{item.publishTimeText}}</text>
+    </view>
+    <view wx:if="{{notices.length === 0}}" class="notice empty-notice">
+      <view class="notice-left"><text>社区</text><text class="notice-tag">公告</text></view>
+      <text class="notice-text">暂无社区公告</text>
+      <text class="notice-more">--</text>
+    </view>
+
+    <image class="life-banner" src="/assets/home/banner-life.png" mode="aspectFill"></image>
+
+    <view class="section-head">
+      <text>热门活动</text>
+      <view class="section-mark"></view>
+    </view>
+
+    <view class="activity-grid">
+      <view class="activity-card" wx:for="{{activities}}" wx:key="activityId" data-activity-id="{{item.activityId}}" bindtap="goActivity">
+        <image class="activity-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="activity-body">
+          <text class="activity-title">{{item.title}}</text>
+          <text class="activity-date">{{item.date}}</text>
+          <text class="activity-date">{{item.address}}</text>
+          <text class="activity-date">剩余 {{item.remainingCount}} 名额</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="tab active">
+      <text class="tab-icon">⌂</text>
+      <text>首页</text>
+    </view>
+    <view class="tab" bindtap="goProfile">
+      <text class="tab-icon">♙</text>
+      <text>我的</text>
+    </view>
+  </view>
+</view>

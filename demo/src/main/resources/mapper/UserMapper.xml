@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.working.demo.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.working.demo.entity.po.UserPO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="phone" property="phone"/>
+        <result column="password" property="password"/>
+        <result column="salt" property="salt"/>
+        <result column="community" property="community"/>
+        <result column="room" property="room"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumnList">
+        id, name, phone, password, salt, community, room, status, create_time, update_time
+    </sql>
+
+    <select id="selectByPhone" resultMap="BaseResultMap">
+        select
+        <include refid="BaseColumnList"/>
+        from app_user
+        where phone = #{phone}
+        limit 1
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        select
+        <include refid="BaseColumnList"/>
+        from app_user
+        where id = #{id}
+        limit 1
+    </select>
+
+    <insert id="insert" parameterType="com.working.demo.entity.po.UserPO" useGeneratedKeys="true" keyProperty="id">
+        insert into app_user (
+            name,
+            phone,
+            password,
+            salt,
+            community,
+            room,
+            status,
+            create_time,
+            update_time
+        ) values (
+            #{name},
+            #{phone},
+            #{password},
+            #{salt},
+            #{community},
+            #{room},
+            #{status},
+            now(),
+            now()
+        )
+    </insert>
+</mapper>

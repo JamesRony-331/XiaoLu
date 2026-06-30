@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="topbar">
+    <view class="nav-row">
+      <text class="back" bindtap="goBack">‹</text>
+      <text class="title">活动详情</text>
+      <view class="capsule">•••  ◎</view>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y type="list">
+    <image class="hero-image" src="{{activity.coverImage}}" mode="aspectFill"></image>
+
+    <view class="summary-card">
+      <text class="summary-title">{{activity.title}}</text>
+      <text class="price">{{activity.priceText}}</text>
+      <text class="time">活动时间：{{activity.dateText}}</text>
+      <text class="time">报名时间：{{activity.signupDateText}}</text>
+      <view class="divider"></view>
+      <view class="info-row">
+        <image src="/assets/icons/location.png" mode="aspectFit"></image>
+        <text>活动地址：{{activity.address}}</text>
+      </view>
+      <view class="info-row">
+        <text class="mini-icon">⌂</text>
+        <text>活动对象：{{activity.targetUser}}</text>
+      </view>
+      <view class="info-row">
+        <text class="mini-icon">☎</text>
+        <text>联系人：{{activity.contactName}} | {{activity.contactPhone}}</text>
+      </view>
+      <view class="signup-row">
+        <view class="avatar-stack">
+          <text>👩🏻</text><text>👨🏻</text><text>👧🏻</text><text>👦🏻</text>
+        </view>
+        <text>{{activity.statusText}} {{activity.countText}} 剩余{{activity.remainingCount}}</text>
+      </view>
+    </view>
+
+    <view class="detail-tab">· 活动详情 ·</view>
+
+    <view class="article">
+      <view class="article-title">活动介绍</view>
+      <view class="paragraph">{{activity.description}}</view>
+      <view class="article-title">活动规则</view>
+      <view class="paragraph">{{activity.rule}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <button class="join {{activity.canRegister || activity.canCancel ? '' : 'disabled'}}" bindtap="handleAction">{{activity.buttonText || '立即报名'}}</button>
+  </view>
+</view>

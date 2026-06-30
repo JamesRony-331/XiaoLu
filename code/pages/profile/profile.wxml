@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title-row">
+      <text class="hero-title">我的</text>
+      <view class="capsule">•••  ◎</view>
+    </view>
+    <image class="hero-art" src="/assets/profile/love-hands.png" mode="aspectFit"></image>
+  </view>
+
+  <scroll-view class="content" scroll-y type="list">
+    <view class="user-card">
+      <view class="avatar-wrap">
+        <image class="avatar-art" src="/assets/profile/heart-hand.png" mode="aspectFit"></image>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{user.name}}</text>
+        <text class="user-sub">{{user.community}} {{user.room}}</text>
+      </view>
+      <text wx:if="{{isLoggedIn}}" class="member-tag">已认证</text>
+      <button wx:else class="login-mini" bindtap="goLogin">登录</button>
+    </view>
+
+    <view wx:if="{{!isLoggedIn}}" class="auth-card">
+      <text>登录或注册后，可查看报名记录、服务积分和社区身份信息。</text>
+      <view class="auth-actions">
+        <button class="auth-btn primary" bindtap="goLogin">去登录</button>
+        <button class="auth-btn ghost" bindtap="goRegister">注册账号</button>
+      </view>
+    </view>
+
+    <view class="stats-card">
+      <view class="stat" wx:for="{{stats}}" wx:key="label">
+        <text class="stat-value">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">我的服务</view>
+      <view class="tool-grid">
+        <view class="tool-item" wx:for="{{tools}}" wx:key="name">
+          <image class="tool-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-panel">
+      <view class="list-row" bindtap="goRegistrationRecords">
+        <text>报名记录</text>
+        <text class="arrow">›</text>
+      </view>
+      <view class="list-row">
+        <text>我的课程</text>
+        <text class="arrow">›</text>
+      </view>
+      <view class="list-row">
+        <text>社区公告</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <button wx:if="{{isLoggedIn}}" class="logout-btn" bindtap="logout">退出登录</button>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="tab" bindtap="goHome">
+      <text class="tab-icon">⌂</text>
+      <text>首页</text>
+    </view>
+    <view class="tab active">
+      <text class="tab-icon">♙</text>
+      <text>我的</text>
+    </view>
+  </view>
+</view>

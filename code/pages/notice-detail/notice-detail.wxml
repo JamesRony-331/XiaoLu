@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="topbar">
+    <view class="nav-row">
+      <text class="back" bindtap="goBack">‹</text>
+      <text class="title">公告详情</text>
+      <text class="nav-placeholder"></text>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y type="list">
+    <view class="article">
+      <text class="notice-title">{{notice.title}}</text>
+      <text class="notice-time">{{notice.publishTimeText}}</text>
+      <view class="divider"></view>
+      <text class="notice-content">{{notice.content || '暂无公告内容'}}</text>
+    </view>
+  </scroll-view>
+</view>
